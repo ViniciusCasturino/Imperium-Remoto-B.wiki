@@ -1,5 +1,6 @@
 A arquitetura do sistema Imperium Remoto foi planejada para garantir modularidade, escalabilidade e manutenibilidade. A aplicação é dividida em três camadas principais: frontend (mobile), backend (API REST) e banco de dados. A comunicação entre o app e o servidor ocorre via requisições HTTP seguindo o padrão REST.
 
+
 Usuário]
    ↓
 [Aplicativo Mobile (React Native)]
