@@ -1,42 +1,64 @@
-Visão Geral do Projeto
-Nome do Projeto
-Remota Imperium - Aplicativo de E-commerce para Controles Remotos
+APIs e Integrações
+Visão Geral
+O sistema RemoteShop possui uma arquitetura baseada em serviços, com comunicação entre o aplicativo mobile e o backend por meio de APIs RESTful. As integrações são fundamentais para garantir o funcionamento de funcionalidades como listagem de produtos, autenticação de usuários, processamento de pagamentos e notificações.
 
-Descrição Geral
-O projeto Remota Imperium consiste no desenvolvimento de um aplicativo mobile multiplataforma com foco na venda de controles remotos para diversos modelos de aparelhos, como TVs, ar-condicionados, projetores, entre outros. O objetivo é fornecer aos usuários uma experiência prática e eficiente para encontrar e adquirir controles compatíveis com seus dispositivos, com interface intuitiva, responsiva e de fácil navegação.
+Estrutura da API
+A API foi desenvolvida em Java (Spring Boot), seguindo boas práticas de REST e com documentação compatível com OpenAPI/Swagger.
 
-Tecnologias Utilizadas
-Frontend Mobile: React Native (com Expo)
+Principais Endpoints
+Autenticação
 
-Backend: Java (Spring Boot)
+POST /api/auth/login – Autenticação do usuário
 
-Banco de Dados: PostgreSQL
+POST /api/auth/register – Cadastro de novo usuário
 
-API REST: Comunicação entre frontend e backend
+Produtos
 
-Hospedagem / Infraestrutura: (definir futuramente, exemplo: Heroku, AWS, Firebase)
+GET /api/products – Lista todos os produtos (controles remotos)
 
-Público-Alvo
-Usuários que buscam uma alternativa prática para comprar controles remotos, seja para reposição ou aquisição de modelos específicos, com entrega rápida e suporte técnico.
+GET /api/products/{id} – Detalhes de um produto específico
 
-Objetivos do Projeto
-Disponibilizar um catálogo completo de controles remotos por marca e modelo.
+GET /api/products/search?query=tv+lg – Busca por nome ou modelo
 
-Permitir a busca rápida por tipo de aparelho e marca.
+Carrinho de Compras
 
-Facilitar a compra por meio de uma interface simples e otimizada para dispositivos móveis.
+POST /api/cart/add – Adiciona um item ao carrinho
 
-Oferecer informações técnicas detalhadas sobre cada controle remoto.
+DELETE /api/cart/remove/{itemId} – Remove um item do carrinho
 
-Integrar sistema de pagamentos e carrinho de compras seguro.
+GET /api/cart – Consulta os itens no carrinho do usuário
 
-Permitir notificações sobre promoções e status de pedidos.
+Pedidos
 
-Diferenciais
-Foco exclusivo em controles remotos, atendendo nichos específicos.
+POST /api/orders – Finaliza o pedido
 
-Aplicativo leve, rápido e funcional.
+GET /api/orders/history – Histórico de pedidos do usuário
 
-Backend robusto em Java, com segurança e escalabilidade.
+Notificações
 
-Facilidade de manutenção e expansão futura (ex: suporte a novos dispositivos).
+POST /api/notifications/subscribe – Inscrição para notificações push
+
+Integrações Externas
+1. Gateway de Pagamento
+Serviço Utilizado: [Exemplo: Stripe / Mercado Pago / PagSeguro]
+
+Função: Processamento seguro de pagamentos via cartão de crédito ou PIX.
+
+Integração: Backend Java realiza chamadas à API do provedor de pagamento e retorna o status para o app mobile.
+
+2. Firebase Cloud Messaging (FCM)
+Função: Envio de notificações push para promoções, atualizações de pedidos e novidades.
+
+Integração: O frontend se registra com o token FCM, e o backend armazena esse token para envio futuro de mensagens.
+
+3. Serviço de Email
+Serviço Utilizado: (Exemplo: SendGrid / Mailgun)
+
+Função: Envio de e-mails de confirmação de cadastro, recibos de compra e recuperação de senha.
+
+Segurança da API
+Autenticação via JWT (JSON Web Token)
+
+Proteção contra CORS e CSRF
+
+Validação de entrada e tratamento de erros centralizado
