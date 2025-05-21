@@ -3,7 +3,7 @@ Nome do Projeto
 Remota Imperium - Aplicativo de E-commerce para Controles Remotos
 
 Descrição Geral
-O projeto RemoteShop consiste no desenvolvimento de um aplicativo mobile multiplataforma com foco na venda de controles remotos para diversos modelos de aparelhos, como TVs, ar-condicionados, projetores, entre outros. O objetivo é fornecer aos usuários uma experiência prática e eficiente para encontrar e adquirir controles compatíveis com seus dispositivos, com interface intuitiva, responsiva e de fácil navegação.
+O projeto Remota Imperium consiste no desenvolvimento de um aplicativo mobile multiplataforma com foco na venda de controles remotos para diversos modelos de aparelhos, como TVs, ar-condicionados, projetores, entre outros. O objetivo é fornecer aos usuários uma experiência prática e eficiente para encontrar e adquirir controles compatíveis com seus dispositivos, com interface intuitiva, responsiva e de fácil navegação.
 
 Tecnologias Utilizadas
 Frontend Mobile: React Native (com Expo)
